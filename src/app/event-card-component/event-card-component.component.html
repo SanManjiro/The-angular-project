@@ -1,0 +1,55 @@
+<li
+  class="relative group w-[375px] gap-x-4 h-[470px] bg-gray-50 hover:bg-white hover:shadow-xl rounded-xl transition py-3"
+>
+  <div class="overflow-hidden">
+    <img
+      class="object-cover overflow-hidden group-hover:scale-105 transition rounded-lg h-[220px] w-full"
+      [src]="evenement.image"
+      [alt]="evenement.nom"
+    />
+  </div>
+  <div class="p-3">
+    <h1 class="font-bold my-3 text-lg">{{ evenement.nom }}</h1>
+    <div class="font-light text-gray-500 leading-6">
+      <span class="block">
+        <i class="bi bi-calendar text-gray-400 me-3"></i> {{ evenement.date }}
+      </span>
+
+      <span class="block">
+        <i class="bi bi-clock text-gray-400 me-3"></i> {{ evenement.heure }}
+      </span>
+      <span class="block">
+        <i class="bi bi-geo-alt text-gray-400 me-3"></i> {{ evenement.lieu }}
+      </span>
+      <span class="block">
+        <i class="bi bi-people text-gray-400 me-3"></i>
+        {{ evenement.participants }} / {{ evenement.placeTotal }}
+      </span>
+    </div>
+    <div class="flex justify-between mt-3">
+      <span class="block text-purple-500 font-bold text-2xl">
+        {{ evenement.montant | currency : "XOF" }}
+      </span>
+      <button
+        class="px-3 py-2 font-medium text-white rounded-lg text-sm bg-purple-600 hover:bg-purple-500 transition"
+      >
+        Voir les détails
+      </button>
+    </div>
+  </div>
+  <span
+    class="absolute top-0 left-0 mt-4 mx-2 px-2 py-1 bg-purple-700 text-white rounded-xl text-[12px]"
+  >
+    {{ evenement.categorie }}
+  </span>
+  <span
+    [ngClass]="{
+      'bg-red-600': getPlacesRestantes() < 20,
+      'bg-purple-400': getPlacesRestantes() >= 20
+    }"
+    [class]="
+      'absolute top-0 right-0 text-[12px] mt-4 mx-2 px-2 py-1  text-white rounded-xl text-sm '
+    "
+    >{{ getPlacesRestantes() }} places restantes
+  </span>
+</li>

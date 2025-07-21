@@ -10,5 +10,5 @@ export class ReusableCardComponentComponent {
 
   @Input() titre:string = '';
   @Input() nombre:number = 0;
-
+  
 }
