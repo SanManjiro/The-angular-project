@@ -1,0 +1,14 @@
+.event {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #fff;
+}
+.event h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+.event p {
+  margin: 5px 0;
+}

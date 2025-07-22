@@ -1,38 +1,28 @@
-<section
-  class="flex mx-auto justify-center text-center items-center bg-gray-300 p-2 w-[500px] mt-8 rounded-md"
->
-  <div class="w-[250px] border-r-2 border-white">
-    <i class="bi bi-search"></i> Tous les évènements
-  </div>
-  <div class="w-[250px]"><i class="bi bi-calendar"></i> Calendrier</div>
-</section>
+<div class="flex gap-2 my-4">
+  <button 
+    *ngFor="let cat of categories"
+    (click)="filtrerParCategorie(cat)"
+    class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+  >
+    {{ cat }}
+  </button>
+</div>
 
-<section class="flex w-[80%] mx-auto justify-between mt-8 items-center">
-  <div class="flex items-center">
-    <span class="translate-x-5">
-      <i class="bi bi-search text-gray-400"></i>
-    </span>
-    <input
-      (input)="setSearch($event)"
-      type="search"
-      class="py-2 ps-8 w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none"
-      name="search-query"
-      id="query"
-      placeholder="Rechercher un évènement ..."
-    />
-  </div>
-  <div>
-    <ul class="flex gap-4 items-center text-[12px] font-medium">
-      <li
-        *ngFor="let categorie of categories"
-        (click)="handleCategoryChange(categorie)"
-        [ngClass]="{
-          'bg-purple-600 text-white': categorie === currentCategory
-        }"
-        class=" px-3 py-1 cursor-pointer hover:bg-purple-400 hover:text-white transition bg-gray-400 rounded-2xl"
-      >
-        {{ categorie }}
-      </li>
-    </ul>
-  </div>
-</section>
+<table class="w-full border mt-4">
+  <thead>
+    <tr class="bg-gray-200">
+      <th class="p-2 border">Nom</th>
+      <th class="p-2 border">Date</th>
+      <th class="p-2 border">Lieu</th>
+      <th class="p-2 border">Catégorie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let event of evenementsFiltres">
+      <td class="p-2 border">{{ event.nom }}</td>
+      <td class="p-2 border">{{ event.date }}</td>
+      <td class="p-2 border">{{ event.lieu }}</td>
+      <td class="p-2 border">{{ event.categorie }}</td>
+    </tr>
+  </tbody>
+</table>
