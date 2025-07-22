@@ -3,5 +3,5 @@ export interface IEvenement {
   nom: string;
   date: string;
   lieu: string;
-  categorie: string; // très important
+  categorie: string; 
 }

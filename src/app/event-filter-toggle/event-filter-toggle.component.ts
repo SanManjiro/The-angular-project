@@ -1,33 +1,38 @@
 import { Component, OnInit } from '@angular/core';
-import { IEvenement } from '../models/event.interface'; // Corrige bien le chemin
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { IEvenement } from '../models/event.interface';
 import { EvenementService } from '../services/evenement.service';
 
 @Component({
   selector: 'app-event-filter-toggle',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './event-filter-toggle.component.html',
   styleUrls: ['./event-filter-toggle.component.css']
 })
 export class EventFilterToggleComponent implements OnInit {
-  categories: string[] = ['Tout', 'Conférences', 'Concerts', 'Marathons', 'Yoga'];
-  evenements: IEvenement[] = [];
-  evenementsFiltres: IEvenement[] = [];
+  categories: string[] = [];
+  currentCategory: string = '';
+  filteredEvenements: IEvenement[] = [];
+  allEvenements: IEvenement[] = [];
 
-  constructor(private eventService: EvenementService) {}
+  constructor(private evenementService: EvenementService) {}
 
   ngOnInit(): void {
-    this.eventService.getIEvenements().subscribe((data: IEvenement[]) => {
-      this.evenements = data;
-      this.evenementsFiltres = data; // par défaut tous
-    });
+    this.allEvenements = this.evenementService.listsEvents;
+
+    // Extraire les catégories uniques automatiquement
+    this.categories = Array.from(new Set(this.allEvenements.map(e => e.categorie)));
+
+    // Facultatif : sélectionner automatiquement la première catégorie
+    if (this.categories.length > 0) {
+      this.selectCategory(this.categories[0]);
+    }
   }
 
-  filtrerParCategorie(categorie: string) {
-    if (categorie === 'Tout') {
-      this.evenementsFiltres = this.evenements;
-    } else {
-      this.evenementsFiltres = this.evenements.filter(
-        (e) => e.categorie === categorie
-      );
-    }
+  selectCategory(category: string) {
+    this.currentCategory = category;
+    this.filteredEvenements = this.allEvenements.filter(e => e.categorie === category);
   }
 }

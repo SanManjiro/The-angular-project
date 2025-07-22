@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [CommonModule, FormsModule, CurrencyPipe],
   templateUrl: './event-modal.component.html',
-  styleUrl: './event-modal.component.css',
+  styleUrls: ['./event-modal.component.css'],
 })
 export class EventModalComponent implements OnInit, OnDestroy {
   isOpen = false;

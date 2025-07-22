@@ -17,9 +17,7 @@ export class EventsInfoComponent  {
     public listItems:IEvenement[]  = [];
     public eventsInfo:Iinfo[]= [];
 
-    getParticipantsNumber():number{
-      return this.evenement.listsEvents.map((ev) => ev.participants).reduce((acc,val) => acc+val);
-    }
+    
 
     getEvenementsDiponibles(){
       return this.evenement.listsEvents.length;
