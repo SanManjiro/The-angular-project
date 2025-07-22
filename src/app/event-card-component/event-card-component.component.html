@@ -31,6 +31,7 @@
         {{ evenement.montant | currency : "XOF" }}
       </span>
       <button
+        (click)="openModal()"
         class="px-3 py-2 font-medium text-white rounded-lg text-sm bg-purple-600 hover:bg-purple-500 transition"
       >
         Voir les détails
