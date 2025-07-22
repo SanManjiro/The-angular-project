@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { EvenementService } from '../services/evenement.service';
 import { CommonModule } from '@angular/common';
 
@@ -20,6 +20,7 @@ export class EventFilterToggleComponent {
     }
 
     handleCategoryChange(category:string):void{
+       this.currentCategory = category;
        this.evenementService.filterByCategorie(category);
     }
 
