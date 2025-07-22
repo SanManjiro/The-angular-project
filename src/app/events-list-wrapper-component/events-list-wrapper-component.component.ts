@@ -1,20 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { IEvenement } from '../models/event.interface';
 import { EvenementService } from '../services/evenement.service';
 import { CommonModule } from '@angular/common';
 import { EventCardComponentComponent } from "../event-card-component/event-card-component.component";
+import { EventFilterToggleComponent } from '../event-filter-toggle/event-filter-toggle.component';
 
 @Component({
   selector: 'app-events-list-wrapper-component',
-  imports: [CommonModule, EventCardComponentComponent],
+  imports: [CommonModule, EventCardComponentComponent,EventFilterToggleComponent],
   templateUrl: './events-list-wrapper-component.component.html',
   styleUrl: './events-list-wrapper-component.component.css'
 })
-export class EventsListWrapperComponentComponent implements OnInit {
-  constructor(public evenementService:EvenementService){};
+export class EventsListWrapperComponentComponent{
   public evenements:IEvenement[] = [];
 
-  ngOnInit(): void {
+  constructor(public evenementService:EvenementService){
     this.evenements = this.evenementService.listsEvents;
-  }
+  };
+
 }

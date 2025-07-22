@@ -1,24 +1,38 @@
-<section class="flex mx-auto justify-center text-center items-center bg-gray-300 p-2 w-[500px] mt-8 rounded-md ">
-  <div class="w-[250px] border-r-2 border-white "> <i class="bi bi-search"></i> Tous les évènements</div>
-  <div class="w-[250px]" > <i class="bi bi-calendar"></i> Calendrier</div>
+<section
+  class="flex mx-auto justify-center text-center items-center bg-gray-300 p-2 w-[500px] mt-8 rounded-md"
+>
+  <div class="w-[250px] border-r-2 border-white">
+    <i class="bi bi-search"></i> Tous les évènements
+  </div>
+  <div class="w-[250px]"><i class="bi bi-calendar"></i> Calendrier</div>
 </section>
 
-<section class="flex w-[80%] mx-auto  justify-between mt-8 items-center">
+<section class="flex w-[80%] mx-auto justify-between mt-8 items-center">
   <div class="flex items-center">
-    <span class="translate-x-5"> <i class="bi bi-search text-gray-400"></i> </span>
-    <input 
-      type="search" 
-      class="py-2 ps-8 w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none" 
-      name="search-query" 
+    <span class="translate-x-5">
+      <i class="bi bi-search text-gray-400"></i>
+    </span>
+    <input
+      (input)="setSearch($event)"
+      type="search"
+      class="py-2 ps-8 w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none"
+      name="search-query"
       id="query"
       placeholder="Rechercher un évènement ..."
-     />
+    />
   </div>
   <div>
-    <ul class="flex gap-4 items-center text-sm font-medium">
-      <li class="text-white bg-purple-700 px-3 py-1 rounded-2xl">Categorie1</li>
-      <li class="text-gray-800 px-3 py-1 bg-gray-400 rounded-2xl">Categorie2</li>
-      <li class="text-gray-800 px-3 py-1 bg-gray-400 rounded-2xl">Categorie3</li>
+    <ul class="flex gap-4 items-center text-[12px] font-medium">
+      <li
+        *ngFor="let categorie of categories"
+        (click)="handleCategoryChange(categorie)"
+        [ngClass]="{
+          'bg-purple-600 text-white': categorie === currentCategory
+        }"
+        class=" px-3 py-1 cursor-pointer hover:bg-purple-400 hover:text-white transition bg-gray-400 rounded-2xl"
+      >
+        {{ categorie }}
+      </li>
     </ul>
   </div>
 </section>
