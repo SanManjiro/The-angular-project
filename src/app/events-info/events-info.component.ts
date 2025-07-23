@@ -21,9 +21,13 @@ export class EventsInfoComponent {
   public eventsInfo: Iinfo[] = [];
 
   getParticipantsNumber(): number {
-    return this.evenement.listsEvents 
+    if(this.evenement.listsEvents.length > 0){
+     return this.evenement.listsEvents 
       .map((ev) => ev.participants)
       .reduce((acc, val) => acc + val); 
+    }
+
+    return 0;
   }
 
   getEvenementsDiponibles() {
