@@ -3,6 +3,7 @@ import { WelcomeBannerComponent } from './welcome-banner/welcome-banner.componen
 import { EventsInfoComponent } from './events-info/events-info.component';
 import { RouterOutlet, RouterModule } from '@angular/router';
 import { EventModalComponent } from './event-modal/event-modal.component';
+import { EventCalendarComponent } from './event-calendar/event-calendar.component';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import { EventModalComponent } from './event-modal/event-modal.component';
     RouterOutlet,
     WelcomeBannerComponent,
     EventModalComponent,
+    EventCalendarComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',

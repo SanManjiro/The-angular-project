@@ -1,0 +1,14 @@
+<div>
+    <h2>Calendrier</h2>
+    <form (ngSubmit)="handleSubmit()" >
+        <div>
+            <label for="date">Choisissez une date</label>
+            <input type="date" name="date_choose" id="date" required placeholder="Selectionnez ..." [(ngModel)]="date">
+        </div>
+        <button type="submit">Valider </button>
+    </form>
+</div>
+
+<div *ngIf="show" >
+    <p>ouvrons</p>
+</div>
