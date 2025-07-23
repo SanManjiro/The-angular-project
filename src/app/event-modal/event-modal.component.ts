@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { ModalService } from '../services/modal.service';
 import { IEvenement } from '../models/event.interface';
 import { Subscription } from 'rxjs';
+import { IReservation } from '../models/reservation.interface';
+import { ReservationService } from '../services/reservation-service';
 
 @Component({
   selector: 'app-event-modal',
@@ -18,14 +20,19 @@ export class EventModalComponent implements OnInit, OnDestroy {
   participants = 1;
 
   // Données du formulaire
-  public nomComplet = '';
-  public email = '';
-  public telephone = '';
-  public demandesSpeciales = '';
+  public nomComplet: string = '';
+  public email: string = '';
+  public telephone: string = '';
+  public demandesSpeciales?: string = '';
+  public formError?: string = '';
+  public successMessage?: string = '';
 
   private subscriptions: Subscription[] = [];
 
-  constructor(private modalService: ModalService) {}
+  constructor(
+    private modalService: ModalService,
+    private reservationService: ReservationService
+  ) {}
 
   /*Cette méthode s'exécute la premiere fois que le composant est monter */
   ngOnInit() {
@@ -72,24 +79,30 @@ export class EventModalComponent implements OnInit, OnDestroy {
     this.telephone = '';
     this.demandesSpeciales = '';
     this.participants = 1;
+    this.formError = '';
   }
 
   onReserver() {
     if (this.currentEvent && this.nomComplet && this.email) {
-      console.log('Réservation:', {
-        event: this.currentEvent,
+
+      if(this.getPlacesRestantes() < this.participants){
+         this.formError = "Nombres de participants excédants.";
+         return;
+      }
+
+      const reservation: IReservation = {
+        id:this.currentEvent.id,
         nomComplet: this.nomComplet,
         email: this.email,
         telephone: this.telephone,
-        participants: this.participants,
+        nombrePlacesReservees: +this.participants,
         demandesSpeciales: this.demandesSpeciales,
         total: this.getTotal(),
-      });
-
-      alert('Réservation effectuée avec succès !');
+      };
+      this.reservationService.addReservation(reservation);
       this.closeModal();
     } else {
-      alert('Veuillez remplir tous les champs obligatoires.');
+     this.formError = 'Veuillez remplir tous les champs obligatoires.';
     }
   }
 

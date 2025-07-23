@@ -3,6 +3,7 @@ import { IEvenement } from '../models/event.interface';
 
 @Injectable({ providedIn: 'root' })
 export class EvenementService {
+  
   public listsEvents: IEvenement[] = [
     {
       id: 1,
@@ -183,5 +184,13 @@ export class EvenementService {
       );
   }
 
-  reserveEvent(eventId: string) {}
+  reserveEvent(eventId: number, nombrePlacesReservees:number) {
+    this.listsEvents = this.eventsCopy.map((event) => {
+      if(event.id === eventId) {
+        event.participants = event.participants + nombrePlacesReservees;
+        return event;
+      }
+      return event;
+    })
+  }
 }

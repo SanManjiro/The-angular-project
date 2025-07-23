@@ -1,15 +1,15 @@
 <section
-  class="flex mx-auto justify-center text-center items-center bg-gray-300 p-2 w-[500px] mt-8 rounded-md"
+  class="flex justify-between text-center items-center mx-2 mt-8  sm:mx-auto text-sm  bg-gray-300 p-2 max-w-[500px]  rounded-md"
 >
-  <div class="w-[250px] border-r-2 border-white">
+  <div class="border-r-2 w-1/2 border-white">
     <i class="bi bi-search"></i> Tous les évènements
   </div>
-  <div class="w-[250px]">
+  <div class="w-1/2" >
     <a [routerLink]="['/calendrier']" ><i class="bi bi-calendar"></i> Calendrier</a>
     </div>
 </section>
 
-<section class="flex w-[80%] mx-auto justify-between mt-8 items-center">
+<section class="flex flex-col lg:flex-row gap-5 w-[80%] mx-auto justify-between mt-8 items-center">
   <div class="flex items-center">
     <span class="translate-x-5">
       <i class="bi bi-search text-gray-400"></i>
@@ -17,14 +17,14 @@
     <input
       (input)="setSearch($event)"
       type="search"
-      class="py-2 ps-8 w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none"
+      class="py-2 ps-8 w-[250px] md:w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none"
       name="search-query"
       id="query"
       placeholder="Rechercher un évènement ..."
     />
   </div>
   <div>
-    <ul class="flex gap-4 items-center text-[12px] font-medium">
+    <ul class="flex flex-wrap content-center justify-center gap-4 items-center text-[12px] font-medium">
       <li
         *ngFor="let categorie of categories"
         (click)="handleCategoryChange(categorie)"
