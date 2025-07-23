@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { EvenementService } from '../services/evenement.service';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-event-filter-toggle',
-  imports: [CommonModule],
+  imports: [CommonModule,RouterModule],
   templateUrl: './event-filter-toggle.component.html',
   styleUrl: './event-filter-toggle.component.css'
 })
