@@ -18,17 +18,23 @@ export class EventModalComponent implements OnInit, OnDestroy {
   participants = 1;
 
   // Données du formulaire
-  nomComplet = '';
-  email = '';
-  telephone = '';
-  demandesSpeciales = '';
+  public nomComplet = '';
+  public email = '';
+  public telephone = '';
+  public demandesSpeciales = '';
 
   private subscriptions: Subscription[] = [];
 
   constructor(private modalService: ModalService) {}
 
+  /*Cette méthode s'exécute la premiere fois que le composant est monter */
   ngOnInit() {
+    //on enrégistre dans un tableau toutes les souscriprions qu'on a fait aux obervables
+    //et comme ça lorsque le composant sera démonté, on pourra clean toutes les souscriptions en une fois
     this.subscriptions.push(
+      // Par défaut le modal est en close
+      //on souscrit à l'observable et
+      //on indique que selon les changements d etats de isOpen,nous on veut modifier le style
       this.modalService.isOpen$.subscribe((isOpen) => {
         this.isOpen = isOpen;
         if (isOpen) {
@@ -37,8 +43,11 @@ export class EventModalComponent implements OnInit, OnDestroy {
           document.body.style.overflow = 'auto';
         }
       }),
+      //quant à celui ci il recupere l'evenement qui a declenchee l'ouverture du modal et
+      //le definit comme currentEvent
       this.modalService.eventData$.subscribe((event) => {
         this.currentEvent = event;
+        //lorqu'un nouvel evenement est cliquee, on clean le contenu du form
         if (event) {
           this.resetForm();
         }
@@ -46,6 +55,8 @@ export class EventModalComponent implements OnInit, OnDestroy {
     );
   }
 
+  //lorque le composant est demonté, on retire les evenements
+  //et on clean l'observable et on reset l'etat du body
   ngOnDestroy() {
     this.subscriptions.forEach((sub) => sub.unsubscribe());
     document.body.style.overflow = 'auto';
@@ -97,7 +108,8 @@ export class EventModalComponent implements OnInit, OnDestroy {
       : 0;
   }
 
-  onBackdropClick(event: Event) {
+  // lorque le user clique hors du form, il faut close le modal
+  onClickOutside(event: Event): void {
     if (event.target === event.currentTarget) {
       this.closeModal();
     }
