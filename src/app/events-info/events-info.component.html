@@ -1,5 +1,16 @@
-<section class="w-[80%] mx-auto flex gap-10 justify-center flex-wrap items-center mt-10">
-  <app-reusable-card-component titre="Évènements disponibles" [nombre]="getEvenementsDiponibles()" />
-  <app-reusable-card-component titre="Réservations effectuées" [nombre]="0" />
-  <app-reusable-card-component titre="Participants inscrits" [nombre]="getParticipantsNumber()" />
+<section
+  class="w-[80%] mx-auto flex gap-10 justify-center flex-wrap items-center mt-10"
+>
+  <app-reusable-card-component
+    titre="Évènements disponibles"
+    [nombre]="getEvenementsDiponibles()"
+  />
+  <app-reusable-card-component
+    titre="Réservations effectuées"
+    [nombre]="this.reservationService.getTotalReservations()"
+  />
+  <app-reusable-card-component
+    titre="Participants inscrits"
+    [nombre]="getParticipantsNumber()"
+  />
 </section>
