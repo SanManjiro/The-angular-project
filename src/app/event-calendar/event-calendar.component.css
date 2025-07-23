@@ -1,4 +1,4 @@
-div {
+/* div {
             max-width: 400px;
             background-color: white;
             padding: 25px;
@@ -59,9 +59,9 @@ div {
             background-color: violet;
         }
         
-        /* Style pour le placeholder personnalisé */
+        /* Style pour le placeholder personnalisé/
         input[type="date"]:not(:valid):before {
             content: attr(placeholder);
             color: #95a5a6;
             margin-right: 10px;
-        }
+        } */

@@ -193,4 +193,11 @@ export class EvenementService {
       return event;
     })
   }
+
+
+  filterEventByDate(date:string):IEvenement[]{
+    return this.eventsCopy.filter((ev) => ev.date === date);
+  }
+
+  
 }

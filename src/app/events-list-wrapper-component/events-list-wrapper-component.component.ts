@@ -3,14 +3,12 @@ import { IEvenement } from '../models/event.interface';
 import { EvenementService } from '../services/evenement.service';
 import { CommonModule } from '@angular/common';
 import { EventCardComponentComponent } from '../event-card-component/event-card-component.component';
-import { EventFilterToggleComponent } from '../event-filter-toggle/event-filter-toggle.component';
 
 @Component({
   selector: 'app-events-list-wrapper-component',
   imports: [
     CommonModule,
     EventCardComponentComponent,
-    EventFilterToggleComponent,
   ],
   templateUrl: './events-list-wrapper-component.component.html',
   styleUrl: './events-list-wrapper-component.component.css',

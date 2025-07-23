@@ -1,14 +1,40 @@
-<div>
-    <h2>Calendrier</h2>
-    <form (ngSubmit)="handleSubmit()" >
-        <div>
-            <label for="date">Choisissez une date</label>
-            <input type="date" name="date_choose" id="date" required placeholder="Selectionnez ..." [(ngModel)]="date">
+<section class="flex flex-col md:flex-row items-center content-center justify-center gap-5 mt-8 ">
+  <div class="w-full md:w-[40vw] mx-8 h-[270px] md:h-[400px] bg-gray-50 rounded-md border">
+    <h1 class="font-extrabold p-5 text-3xl">Calendrier des évènements</h1>
+    <div class="m-4">
+      <label class="font-light text-md block mb-4" for="date">Sélectionner une date: <span class="text-gray-600">(e.g. 22/08/2025) </span></label>
+      <input
+        type="date"
+        name="date_choose"
+        id="date"
+        required
+        [value]="formDate"
+        class="w-[90%] h-[50px] mx-3 rounded-md ring-2 ring-gray-200 focus:ring-purple-600 outline-none "
+        (input)="handleDateSelect($event)"
+        placeholder="Selectionnez une date ..."
+      />
+    </div>
+  </div>
+  <div class="w-full md:w-[40vw] p-2 text-gray-500 h-[400px] rounded-md border bg-gray-50">
+    <h1 class="text-xl font-light text-center">Évènenement du {{ formDate }} </h1>
+    <div>
+        <div class="mt-10 text-gray-500 text-center text-lg font-medium" *ngIf="filteredEvenement.length === 0"> 
+            Aucun évènement disponible pour cette date.
         </div>
-        <button type="submit">Valider </button>
-    </form>
-</div>
-
-<div *ngIf="show" >
-    <p>ouvrons</p>
-</div>
+        <div *ngIf="filteredEvenement.length !== 0">
+            <ul class="flex flex-col  mt-5">
+                <li class="flex items-center border p-2 rounded-lg gap-x-5" *ngFor="let event of filteredEvenement">
+                    <div class="w-24 h-24">
+                        <img class="w-full h-full object-cover rounded-xl" [src]="event.image" [alt]="event.nom">
+                    </div>
+                    <div>
+                        <h4 class="text-md text-gray-800 font-extrabold text-center"> {{event.nom}} </h4>
+                        <p> <i class="bi bi-geo-alt text-purple-600"></i>  {{ event.lieu}} </p>
+                        <button (click)="openModal(event)" class="px-4 mt-2 py-1 text-light text-white rounded-lg hover:bg-purple-500 bg-purple-600">Voir plus</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+  </div>
+</section>
