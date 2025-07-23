@@ -8,7 +8,101 @@
         <button type="submit">Valider </button>
     </form>
 </div>
+<div class="events-container">
+  <table>
+<thead>
+    <tr>
+      <th>Date des évènements</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let evenement of evenements">
+        <td> {{ evenement.nom }} </td>
+        <td> {{ evenement.date }} </td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-<div *ngIf="show" >
-    <p>ouvrons</p>
+
+<div *ngIf="show" class="animate-fadeIn">
+    <div class="lg:w-1/2 p-6 mx-auto">
+        <!-- Carte principale -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+            <!-- Image avec badge de catégorie -->
+            <div class="relative">
+                <img
+                    [src]="evenement_display?.image"
+                    [alt]="evenement_display?.nom"
+                    class="w-full h-72 object-cover transition-transform duration-500 hover:scale-105"
+                />
+                <span class="absolute top-4 left-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow-md">
+                    {{ evenement_display?.categorie }}
+                </span>
+            </div>
+
+            <!-- Contenu -->
+            <div class="p-6 space-y-5">
+                <!-- Titre -->
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">{{ evenement_display?.nom }}</h2>
+                
+                <!-- Métadonnées -->
+                <div class="space-y-4 text-gray-600">
+                    <div class="flex items-center group">
+                        <i class="bi bi-calendar text-purple-500 mr-3 w-5 transition-colors duration-200 group-hover:text-purple-700"></i>
+                        <span class="group-hover:text-gray-800 transition-colors">{{ evenement_display?.date | date:'fullDate' }}</span>
+                    </div>
+                    <div class="flex items-center group">
+                        <i class="bi bi-clock text-purple-500 mr-3 w-5 transition-colors duration-200 group-hover:text-purple-700"></i>
+                        <span class="group-hover:text-gray-800 transition-colors">{{ evenement_display?.heure }}</span>
+                    </div>
+                    <div class="flex items-center group">
+                        <i class="bi bi-geo-alt text-purple-500 mr-3 w-5 transition-colors duration-200 group-hover:text-purple-700"></i>
+                        <span class="group-hover:text-gray-800 transition-colors">{{ evenement_display?.lieu }}</span>
+                    </div>
+                    <div class="flex items-center group">
+                        <i class="bi bi-people text-purple-500 mr-3 w-5 transition-colors duration-200 group-hover:text-purple-700"></i>
+                        <span class="group-hover:text-gray-800 transition-colors">
+                            <span class="font-medium">{{ evenement_display?.participants }}</span>/{{ evenement_display?.placeTotal }} participants
+                            <span class="ml-2 text-xs px-2 py-0.5 bg-purple-100 text-purple-800 rounded-full">
+                                
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Barre de progression pour les places -->
+                <div class="pt-2">
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div 
+                            class="h-full bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full"
+                            [style.width.%]="(evenement_display?.participants / evenement_display?.placeTotal) * 100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organisateur -->
+                <div class="pt-4 border-t border-gray-100">
+                    <h3 class="font-semibold mb-2 text-gray-700 flex items-center">
+                        <i class="bi bi-person-circle text-purple-500 mr-2"></i>
+                        Organisé par:
+                    </h3>
+                    <p class="font-medium text-purple-600 hover:text-purple-800 transition-colors">
+                        {{ evenement_display?.organisateur }}
+                    </p>
+                </div>
+
+                <!-- Description -->
+                <div class="pt-4">
+                    <h3 class="font-semibold mb-3 text-gray-700 flex items-center">
+                        <i class="bi bi-card-text text-purple-500 mr-2"></i>
+                        Description:
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed bg-gray-50 p-4 rounded-lg">
+                        {{ evenement_display?.description }}
+                    </p>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
 </div>

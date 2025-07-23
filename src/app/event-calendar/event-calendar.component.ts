@@ -21,22 +21,24 @@ export class EventCalendarComponent {
   show:boolean=false
   public evenement_display:IEvenement | undefined
 
-  private evenements:IEvenement[] = [];
+  public evenements:IEvenement[] = [];
   constructor(public service: EvenementService){
     this.evenements=this.service.listsEvents;
   }
   handleSubmit()
   {
-    console.log(`${this.date}`)
+    this.show=false;
+    // console.log(`ma date ${this.date}`)
     this.evenements.forEach(evenement=>{
       console.log(evenement.date);
       if (this.date==evenement.date) {
         this.evenement_display=evenement
+        console.log('show');
         this.show=true
+        console.log('show');
+        
       }
-    }
-    )
-    
+    })
   }
 }
 
