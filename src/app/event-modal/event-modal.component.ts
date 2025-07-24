@@ -84,7 +84,6 @@ export class EventModalComponent implements OnInit, OnDestroy {
 
   onReserver() {
     if (this.currentEvent && this.nomComplet && this.email) {
-
       if(this.getPlacesRestantes() < this.participants){
          this.formError = "Nombres de participants excédants.";
          return;
