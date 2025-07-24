@@ -1,4 +1,5 @@
 # 📅 Event Manager
+Déployé sur **Vercel** : [Accéder à l'application](https://the-angular-class-course.vercel.app/)
 
 Ce projet est une application Angular permettant aux utilisateurs de consulter un calendrier d'événements, voir les détails d’un événement, et réserver une place via un formulaire.
 
