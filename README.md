@@ -2,7 +2,9 @@
 
 Ce projet est une application Angular permettant aux utilisateurs de consulter un calendrier d'événements, voir les détails d’un événement, et réserver une place via un formulaire.
 
-Déployé sur **Render** : [Accéder à l'application](https://votre-url.render.com)
+![Image illustrative](image.png)
+
+Déployé sur **Vercel** : [Accéder à l'application](https://the-angular-class-course.vercel.app/)
 
 ---
 
@@ -12,7 +14,7 @@ Déployé sur **Render** : [Accéder à l'application](https://votre-url.render.
 - Consultation des **détails** d’un événement au clic
 - **Réservation** de places via un formulaire
 - **Filtrage** selon les catégories
-- **Possibilité**  de faire des recherches
+- **Possibilité** de faire des recherches
 - Recherche des évènements par date
 - Interface réactive et intuitive avec Angular
 
@@ -21,7 +23,7 @@ Déployé sur **Render** : [Accéder à l'application](https://votre-url.render.
 ## 🚀 Déploiement
 
 L'application est déployée sur **Render**.  
-Lien de production : [https://votre-url.render.com](https://votre-url.render.com)
+Lien de production : [https://the-angular-class-course.vercel.app/](https://the-angular-class-course.vercel.app/)
 
 ---
 
@@ -29,7 +31,7 @@ Lien de production : [https://votre-url.render.com](https://votre-url.render.com
 
 - [Angular](https://angular.io/)
 - [TypeScript](https://www.typescriptlang.org/)
-- [Bootstrap](https://tailwindcss.com/) 
+- [Tailwindcss](https://tailwindcss.com/)
 - [Render](https://render.com/) pour l’hébergement
 
 ---
@@ -38,5 +40,9 @@ Lien de production : [https://votre-url.render.com](https://votre-url.render.com
 
 1. Cloner le dépôt :
    ```bash
-   git clone https://github.com/votre-utilisateur/nom-du-repo.git
-   cd nom-du-repo
+   git clone git@github.com:SanManjiro/The-angular-project.git
+   cd The-angular-project.git
+   npm install
+   ng serve
+   Visiter http://localhost:4200
+   ```
