@@ -1,19 +1,22 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Component } from '@angular/core';
 import { IEvenement } from '../models/event.interface';
+import { EvenementService } from '../services/evenement.service';
+import { CommonModule } from '@angular/common';
+import { EventCardComponentComponent } from '../event-card-component/event-card-component.component';
 
-@Injectable({
-  providedIn: 'root'
+@Component({
+  selector: 'app-events-list-wrapper-component',
+  imports: [
+    CommonModule,
+    EventCardComponentComponent,
+  ],
+  templateUrl: './events-list-wrapper-component.component.html',
+  styleUrl: './events-list-wrapper-component.component.css',
 })
-export class EvenementService {
-  private evenements: IEvenement[] = [
-    { id: 1, nom: 'Conférence Web', date: '2025-08-01', lieu: 'Cotonou', categorie: 'Conférences' },
-    { id: 2, nom: 'Yoga au bord de l’eau', date: '2025-08-05', lieu: 'Porto-Novo', categorie: 'Yoga' },
-    { id: 3, nom: 'Marathon des sables', date: '2025-08-10', lieu: 'Parakou', categorie: 'Marathons' },
-    { id: 4, nom: 'Concert Live', date: '2025-08-12', lieu: 'Cotonou', categorie: 'Concerts' },
-  ];
+export class EventsListWrapperComponentComponent {
+  public evenements: IEvenement[] = [];
 
-  getEvenements(): Observable<IEvenement[]> {
-    return of(this.evenements);
+  constructor(public evenementService: EvenementService) {
+    this.evenements = this.evenementService.listsEvents;
   }
 }

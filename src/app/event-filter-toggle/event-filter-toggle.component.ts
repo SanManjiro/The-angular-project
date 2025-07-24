@@ -1,38 +1,48 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IEvenement } from '../models/event.interface';
+import { Component } from '@angular/core';
 import { EvenementService } from '../services/evenement.service';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-event-filter-toggle',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './event-filter-toggle.component.html',
-  styleUrls: ['./event-filter-toggle.component.css']
+  styleUrl: './event-filter-toggle.component.css',
 })
-export class EventFilterToggleComponent implements OnInit {
-  categories: string[] = [];
-  currentCategory: string = '';
-  filteredEvenements: IEvenement[] = [];
-  allEvenements: IEvenement[] = [];
+export class EventFilterToggleComponent {
+  public categories: string[] = [];
+  public currentCategory: string = 'Tous';
+  public showFilter: boolean = true;
 
-  constructor(private evenementService: EvenementService) {}
-
-  ngOnInit(): void {
-    this.allEvenements = this.evenementService.listsEvents;
-
-    // Extraire les catégories uniques automatiquement
-    this.categories = Array.from(new Set(this.allEvenements.map(e => e.categorie)));
-
-    // Facultatif : sélectionner automatiquement la première catégorie
-    if (this.categories.length > 0) {
-      this.selectCategory(this.categories[0]);
-    }
+  constructor(private evenementService: EvenementService) {
+    this.categories = this.evenementService.getCategories();
+    //on ajoute la catégorie 'Tous' au tableau de catégorie pour pouvoir permettre au user de reset le filtre
+    //unshift l'ajoute en début de tableau
+    this.categories.unshift('Tous');
   }
 
-  selectCategory(category: string) {
+  handleCategoryChange(category: string): void {
     this.currentCategory = category;
-    this.filteredEvenements = this.allEvenements.filter(e => e.categorie === category);
+    this.evenementService.filterByCategorie(category);
+  }
+
+  //lorque l'utilisateur effectue une recherche on récupere le contenu du champ de saisi grâce
+  //au e.target.value
+  setSearch(e: Event) {
+    //par défaut on ne peut pas directement accédé au contenu du input avec e.target.value possible en js natif
+    //parceque il y a des soucis de typage en ts donc on force la conversion du e.target en tag input
+    const searchQuery = (e.target as HTMLInputElement).value;
+    this.evenementService.handleEventResearch(searchQuery);
+  }
+
+  onPageSwitch(e:Event){
+    //lorqu'on se déplace sur la page pour voir le calendrier des events 
+    //on doit cacher le filtrer
+    if((e.currentTarget as HTMLAnchorElement).innerText === "Calendrier"){
+      this.showFilter = false;
+    }else{
+      this.showFilter = true;
+    }
+    
   }
 }

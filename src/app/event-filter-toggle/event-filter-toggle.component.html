@@ -1,34 +1,59 @@
-<!-- Boutons de catégories -->
-<div class="flex gap-3 mb-6">
-  <button
-    *ngFor="let cat of categories"
-    (click)="selectCategory(cat)"
-    [ngClass]="{
-      'bg-blue-600 text-white': currentCategory === cat,
-      'bg-gray-200 text-black': currentCategory !== cat
-    }"
-    class="px-4 py-2 rounded"
-  >
-    {{ cat }}
-  </button>
-</div>
+<section
+  class="flex justify-between text-center items-center mx-2 mt-8 sm:mx-auto text-sm bg-gray-300 p-2 max-w-[500px] rounded-md"
+>
+  <div class="border-r-2 w-1/2 border-gray-600 me-2">
+    <a
+      (click)="onPageSwitch($event)"
+      class="px-2 py-1 rounded-md block w-full"
+      routerLink="/"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLinkActive="bg-white"
+      ><i class="bi bi-search"></i> Tous les évènements</a
+    >
+  </div>
+  <div class="w-1/2">
+    <a
+     (click)="onPageSwitch($event)"
+      class="px-2 py-1 rounded-md block w-full"
+      routerLinkActive="bg-white"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLink="/calendrier"
+      ><i class="bi bi-calendar mx-2"></i>Calendrier</a
+    >
+  </div>
+</section>
 
-<!-- Tableau des événements -->
-<table class="w-full table-auto border-collapse border border-gray-300">
-  <thead class="bg-gray-100">
-    <tr>
-      <th class="border p-2">Nom</th>
-      <th class="border p-2">Description</th>
-      <th class="border p-2">Lieu</th>
-      <th class="border p-2">Catégorie</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let e of filteredEvenements">
-      <td class="border p-2">{{ e.nom }}</td>
-      
-      <td class="border p-2">{{ e.lieu }}</td>
-      <td class="border p-2">{{ e.categorie }}</td>
-    </tr>
-  </tbody>
-</table>
+<section
+ *ngIf="showFilter"
+  class="flex flex-col lg:flex-row gap-5 w-[80%] mx-auto justify-between mt-8 items-center"
+>
+  <div class="flex items-center">
+    <span class="translate-x-5">
+      <i class="bi bi-search  text-gray-400"></i>
+    </span>
+    <input
+      (input)="setSearch($event)"
+      type="search"
+      class="py-2 ps-8 w-[250px] md:w-[375px] border font-light ring-2 rounded-lg ring-neutral-50 focus:ring-purple-500 outline-none"
+      name="search-query"
+      id="query"
+      placeholder="Rechercher un évènement ..."
+    />
+  </div>
+  <div>
+    <ul
+      class="flex flex-wrap content-center justify-center gap-4 items-center text-[12px] font-medium"
+    >
+      <li
+        *ngFor="let categorie of categories"
+        (click)="handleCategoryChange(categorie)"
+        [ngClass]="{
+          'bg-purple-600 text-white': categorie === currentCategory
+        }"
+        class="px-3 py-1 cursor-pointer hover:bg-purple-400 hover:text-white transition bg-gray-400 rounded-2xl"
+      >
+        {{ categorie }}
+      </li>
+    </ul>
+  </div>
+</section>
