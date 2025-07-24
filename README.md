@@ -23,7 +23,7 @@ Déployé sur **Vercel** : [Accéder à l'application](https://the-angular-class
 
 ## 🚀 Déploiement
 
-L'application est déployée sur **Render**.  
+L'application est déployée sur **Vercel**.  
 Lien de production : [https://the-angular-class-course.vercel.app/](https://the-angular-class-course.vercel.app/)
 
 ---
@@ -33,7 +33,7 @@ Lien de production : [https://the-angular-class-course.vercel.app/](https://the-
 - [Angular](https://angular.io/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwindcss](https://tailwindcss.com/)
-- [Render](https://render.com/) pour l’hébergement
+- [Vercel](https://vercel.com/) pour l’hébergement
 
 ---
 
